@@ -15,7 +15,7 @@ Goal: Building a agentic enabled platform for live collaboration.
 
 ## Tech Stack
 
-- [SvelteKit 2](https://kit.svelte.dev/) + [Svelte 5](https://svelte.dev/) (runes)
+- [SvelteKit 3](https://kit.svelte.dev/) + [Svelte 5](https://svelte.dev/) (runes)
 - [Supabase](https://supabase.com/) — auth, database, and realtime
 - [Tailwind CSS 4](https://tailwindcss.com/)
 - [Vite+](https://voidzero.dev/) — unified toolchain (Vite, Vitest, Oxlint, Oxfmt)
