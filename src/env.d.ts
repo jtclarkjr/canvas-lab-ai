@@ -8,7 +8,7 @@ interface ImportMetaEnv {
 
 interface ImportMeta {
   readonly env: ImportMetaEnv
-  readonly vitest?: typeof import('vitest')
+  readonly vitest?: typeof import('vite-plus/test')
 }
 
 declare module '*.md?raw' {
