@@ -48,3 +48,4 @@ livekit.toml
 /playwright-report
 /test-results
 /blob-report
+.vitest/
