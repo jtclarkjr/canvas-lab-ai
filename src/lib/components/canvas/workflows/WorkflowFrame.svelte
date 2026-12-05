@@ -44,7 +44,7 @@
     onDelete,
     onRename,
     onDefinitionChange
-  } = $props<{
+  }: {
     workflow: Workflow
     camera: Camera
     focused: boolean
@@ -58,7 +58,7 @@
     onDelete: (workflowId: string) => void
     onRename: (workflowId: string, title: string) => void | Promise<void>
     onDefinitionChange: (definition: WorkflowDefinition) => void | Promise<void>
-  }>()
+  } = $props()
 
   const frameStyle = $derived(
     `left:${camera.x + workflow.x * camera.scale}px;` +

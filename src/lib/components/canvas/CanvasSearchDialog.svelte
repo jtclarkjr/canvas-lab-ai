@@ -12,13 +12,13 @@
     isLoading = false,
     openingCanvasId = null,
     onSelect
-  } = $props<{
+  }: {
     open?: boolean
     canvases?: Canvas[]
     isLoading?: boolean
     openingCanvasId?: string | null
     onSelect?: (canvas: Canvas) => void | Promise<void>
-  }>()
+  } = $props()
 
   let inputEl = $state<HTMLInputElement | null>(null)
   let query = $state('')

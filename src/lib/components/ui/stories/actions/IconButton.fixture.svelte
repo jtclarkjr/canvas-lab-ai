@@ -2,10 +2,13 @@
   import { Settings } from 'lucide-svelte'
   import IconButton from '../../actions/IconButton.svelte'
 
-  let { label = 'Open settings', disabled = false } = $props<{
+  let {
+    label = 'Open settings',
+    disabled = false
+  }: {
     label?: string
     disabled?: boolean
-  }>()
+  } = $props()
 
   let presses = $state(0)
 </script>

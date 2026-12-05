@@ -20,7 +20,7 @@
     onBlur,
     onKeydown,
     onSelectionChange
-  } = $props<{
+  }: {
     textInputEl?: HTMLTextAreaElement | null
     camera: Camera
     editingText: EditingText | null
@@ -29,7 +29,7 @@
     onBlur: (event: FocusEvent) => void
     onKeydown: (event: KeyboardEvent) => void
     onSelectionChange: () => void
-  }>()
+  } = $props()
 
   function editorWidth(lines: string[]) {
     return editingText?.width

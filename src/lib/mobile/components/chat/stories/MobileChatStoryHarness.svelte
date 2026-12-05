@@ -21,10 +21,13 @@
     | 'room-panel'
     | 'window'
 
-  let { target, fixtureId = 'default' } = $props<{
+  let {
+    target,
+    fixtureId = 'default'
+  }: {
     target: Target
     fixtureId?: string
-  }>()
+  } = $props()
 
   const canvasId = $derived(`mobile-chat-story-${target}-${fixtureId}`)
   const store = provideCanvasChatStore({

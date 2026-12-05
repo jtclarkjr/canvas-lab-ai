@@ -6,10 +6,13 @@
     resizePointerCancel: (event: PointerEvent, workflowId: string) => void
   }
 
-  let { workflowId, handlers } = $props<{
+  let {
+    workflowId,
+    handlers
+  }: {
     workflowId: string
     handlers: ResizeHandlers
-  }>()
+  } = $props()
 </script>
 
 <button

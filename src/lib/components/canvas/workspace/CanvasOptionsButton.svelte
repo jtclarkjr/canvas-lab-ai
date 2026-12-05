@@ -11,14 +11,14 @@
     showCallSessions = true,
     onShare,
     onOpenCallSessions
-  } = $props<{
+  }: {
     canvasId: string
     role: CanvasRole
     pendingCount?: number
     showCallSessions?: boolean
     onShare: () => void
     onOpenCallSessions: () => void
-  }>()
+  } = $props()
 
   let open = $state(false)
 

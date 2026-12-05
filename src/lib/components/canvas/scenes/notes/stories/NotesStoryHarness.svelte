@@ -4,7 +4,7 @@
   import type { Tool } from '#lib/canvas/types.js'
   import { draftDocument } from '../../document/stories/fixtures'
 
-  let { target } = $props<{ target: 'toolbar' | 'view' }>()
+  let { target }: { target: 'toolbar' | 'view' } = $props()
 
   let selectedTool = $state<Tool>('select')
   let drawColor = $state('#0f172a')

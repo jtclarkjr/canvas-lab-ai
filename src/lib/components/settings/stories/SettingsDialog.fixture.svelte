@@ -3,9 +3,11 @@
   import SettingsDialog from '../SettingsDialog.svelte'
   import { settingsDialog } from '#lib/stores/shared/settings-dialog.svelte.js'
 
-  let { activeTab = 'general' } = $props<{
+  let {
+    activeTab = 'general'
+  }: {
     activeTab?: 'general' | 'ai-usage'
-  }>()
+  } = $props()
 
   onMount(() => {
     settingsDialog.open(activeTab)

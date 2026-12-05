@@ -1,14 +1,21 @@
 <script lang="ts">
   import { Redo2, Trash2, Undo2 } from 'lucide-svelte'
 
-  let { selectedCount, canUndo, canRedo, onDelete, onUndo, onRedo } = $props<{
+  let {
+    selectedCount,
+    canUndo,
+    canRedo,
+    onDelete,
+    onUndo,
+    onRedo
+  }: {
     selectedCount: number
     canUndo: boolean
     canRedo: boolean
     onDelete: () => void
     onUndo: () => void
     onRedo: () => void
-  }>()
+  } = $props()
 </script>
 
 {#if canUndo || canRedo || selectedCount > 0}

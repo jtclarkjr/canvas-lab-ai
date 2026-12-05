@@ -6,7 +6,7 @@
   import MobileCanvasAssistantThread from '#lib/mobile/components/chat/MobileCanvasAssistantThread.svelte'
   import { ChatLoadingSkeleton } from '#lib/components/shared/chat/index.js'
 
-  let { canvasId } = $props<{ canvasId: string }>()
+  let { canvasId }: { canvasId: string } = $props()
 
   const store = useCanvasChatStore()
   let historyOpen = $state(false)

@@ -1,5 +1,8 @@
 <script lang="ts">
-  let { sceneId, handlers } = $props<{
+  let {
+    sceneId,
+    handlers
+  }: {
     sceneId: string
     handlers: {
       resizePointerDown: (event: PointerEvent, sceneId: string) => void
@@ -7,7 +10,7 @@
       resizePointerUp: (event: PointerEvent, sceneId: string) => void
       resizePointerCancel: (event: PointerEvent, sceneId: string) => void
     }
-  }>()
+  } = $props()
 </script>
 
 <div

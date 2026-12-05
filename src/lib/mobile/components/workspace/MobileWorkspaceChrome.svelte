@@ -7,9 +7,11 @@
   import MobileToolDock from '#lib/mobile/components/toolbars/MobileToolDock.svelte'
   import MobileTopMenu from '#lib/mobile/components/navigation/MobileTopMenu.svelte'
 
-  let { workspace } = $props<{
+  let {
+    workspace
+  }: {
     workspace: CanvasWorkspaceStore
-  }>()
+  } = $props()
 </script>
 
 <MobileTopMenu

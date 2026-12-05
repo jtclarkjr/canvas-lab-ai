@@ -30,7 +30,7 @@
     pendingRequests = [],
     onRequestResolved,
     onVisibilityChange
-  } = $props<{
+  }: {
     open?: boolean
     canvasId: string
     canvasTitle?: string
@@ -40,7 +40,7 @@
     pendingRequests?: AccessRequest[]
     onRequestResolved?: (requestId: string) => void
     onVisibilityChange?: (visibility: CanvasVisibility) => Promise<void> | void
-  }>()
+  } = $props()
 
   const canManage = $derived(roleAtLeast(role, 'admin'))
   const shareUrl = $derived(

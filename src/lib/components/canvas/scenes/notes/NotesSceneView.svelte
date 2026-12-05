@@ -20,14 +20,14 @@
     userId,
     canModify,
     onBroadcastActivity
-  } = $props<{
+  }: {
     canvasId: string
     sceneId: string
     document: SceneDocument
     userId: string
     canModify: boolean
     onBroadcastActivity: (kind: SceneActivityKind, textDelta?: string) => void
-  }>()
+  } = $props()
 
   let svgEl = $state<SVGSVGElement | null>(null)
   let textInputEl = $state<HTMLTextAreaElement | null>(null)

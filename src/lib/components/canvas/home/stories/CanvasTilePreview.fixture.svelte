@@ -2,7 +2,7 @@
   import CanvasTilePreview from '../CanvasTilePreview.svelte'
   import { ownerCanvas } from './fixtures'
 
-  let { withImage = false } = $props<{ withImage?: boolean }>()
+  let { withImage = false }: { withImage?: boolean } = $props()
 </script>
 
 <div class="h-72 w-64 overflow-hidden rounded-lg border border-border">

@@ -50,7 +50,7 @@
     onPatchYaml,
     onPatchNotes,
     onPatchSettings
-  } = $props<{
+  }: {
     canvasId: string
     workflow: Workflow
     scenes: Scene[]
@@ -62,7 +62,7 @@
     onPatchYaml: (configYaml: string) => Promise<Workflow | null>
     onPatchNotes: (notes: string) => Promise<Workflow | null>
     onPatchSettings: (settings: WorkflowSettings) => Promise<Workflow | null>
-  }>()
+  } = $props()
 
   let activeTab = $state<SheetTab>('overview')
   let titleDraft = $state('')

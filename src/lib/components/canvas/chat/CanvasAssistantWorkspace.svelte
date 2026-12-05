@@ -5,7 +5,7 @@
   import CanvasAssistantHistorySidebar from '#lib/components/canvas/chat/CanvasAssistantHistorySidebar.svelte'
   import CanvasAssistantPanel from '#lib/components/canvas/chat/CanvasAssistantPanel.svelte'
 
-  let { canvasId } = $props<{ canvasId: string }>()
+  let { canvasId }: { canvasId: string } = $props()
 
   const store = useCanvasChatStore()
   let mobileHistoryOpen = $state(false)

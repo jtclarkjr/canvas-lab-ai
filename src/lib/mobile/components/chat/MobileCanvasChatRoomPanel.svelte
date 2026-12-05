@@ -7,10 +7,13 @@
   import { VirtualizedMessageList } from '#lib/components/shared/collections/index.js'
   import { ChatLoadingSkeleton } from '#lib/components/shared/chat/index.js'
 
-  let { userId, alwaysVisible = false } = $props<{
+  let {
+    userId,
+    alwaysVisible = false
+  }: {
     userId: string
     alwaysVisible?: boolean
-  }>()
+  } = $props()
 
   const store = useCanvasChatStore()
   const visible = $derived(

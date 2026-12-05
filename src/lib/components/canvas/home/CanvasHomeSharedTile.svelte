@@ -6,15 +6,21 @@
   import { Card } from '#lib/components/ui/index.js'
   import type { Canvas } from '#lib/canvas/schema.js'
 
-  let { canvas, isOpening, isDimmed, dateLabel, dateValue, onNavigate } =
-    $props<{
-      canvas: Canvas
-      isOpening: boolean
-      isDimmed: boolean
-      dateLabel: string
-      dateValue: string
-      onNavigate: (event: MouseEvent, canvas: Canvas) => void | Promise<void>
-    }>()
+  let {
+    canvas,
+    isOpening,
+    isDimmed,
+    dateLabel,
+    dateValue,
+    onNavigate
+  }: {
+    canvas: Canvas
+    isOpening: boolean
+    isDimmed: boolean
+    dateLabel: string
+    dateValue: string
+    onNavigate: (event: MouseEvent, canvas: Canvas) => void | Promise<void>
+  } = $props()
 
   function formatCanvasDate(dateString: string): string {
     return new Date(dateString).toLocaleDateString('en-US', {

@@ -10,10 +10,13 @@
   // alwaysVisible: hosts outside the chat window (the call's fullscreen
   // chat panel) control their own visibility, so the auto-scroll behavior
   // shouldn't wait on the window being open.
-  let { userId, alwaysVisible = false } = $props<{
+  let {
+    userId,
+    alwaysVisible = false
+  }: {
     userId: string
     alwaysVisible?: boolean
-  }>()
+  } = $props()
 
   const store = useCanvasChatStore()
 

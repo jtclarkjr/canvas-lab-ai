@@ -2,9 +2,11 @@
   import { History } from 'lucide-svelte'
   import CanvasHistoryDrawer from '#lib/components/canvas/workspace/CanvasHistoryDrawer.svelte'
 
-  let { canvasId } = $props<{
+  let {
+    canvasId
+  }: {
     canvasId: string
-  }>()
+  } = $props()
 
   let open = $state(false)
 </script>

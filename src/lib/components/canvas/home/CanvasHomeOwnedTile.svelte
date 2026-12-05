@@ -29,7 +29,7 @@
     onDelete,
     onCommitRename,
     onRenameKeydown
-  } = $props<{
+  }: {
     canvas: Canvas
     isEditingTitle: boolean
     editingTitle: string
@@ -47,7 +47,7 @@
     onDelete: (canvas: Canvas) => void
     onCommitRename: (canvas: Canvas) => void | Promise<void>
     onRenameKeydown: (event: KeyboardEvent, canvas: Canvas) => void
-  }>()
+  } = $props()
 
   function formatCanvasDate(dateString: string): string {
     return new Date(dateString).toLocaleDateString('en-US', {

@@ -2,9 +2,11 @@
   import { FileText } from 'lucide-svelte'
   import type { Canvas } from '#lib/canvas/schema.js'
 
-  let { canvas } = $props<{
+  let {
+    canvas
+  }: {
     canvas: Canvas
-  }>()
+  } = $props()
 
   let failedIconUrl = $state<string | null>(null)
 

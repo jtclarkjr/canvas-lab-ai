@@ -32,7 +32,7 @@
     saveLabel,
     readOnly,
     onExportPdf
-  } = $props<{
+  }: {
     selectedTool: Tool
     onToolChange: (tool: Tool) => void
     drawColor: string
@@ -50,7 +50,7 @@
     saveLabel: string | null
     readOnly: boolean
     onExportPdf: () => void
-  }>()
+  } = $props()
 
   const tools = [
     { id: 'select' as Tool, icon: MousePointer2, label: 'Select' },

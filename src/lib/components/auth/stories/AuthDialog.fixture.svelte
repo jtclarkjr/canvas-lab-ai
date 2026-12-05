@@ -2,7 +2,7 @@
   import { Button } from '#lib/components/ui/index.js'
   import AuthDialog from '../AuthDialog.svelte'
 
-  let { initialOpen = true } = $props<{ initialOpen?: boolean }>()
+  let { initialOpen = true }: { initialOpen?: boolean } = $props()
   let open = $state(false)
 
   $effect(() => {

@@ -16,11 +16,11 @@
     authConfig,
     redirectTo = '/',
     onSuccess
-  } = $props<{
+  }: {
     authConfig: AuthConfig
     redirectTo?: string
     onSuccess?: () => void
-  }>()
+  } = $props()
 
   let mode = $state<AuthMode>('sign-in')
   let name = $state('')

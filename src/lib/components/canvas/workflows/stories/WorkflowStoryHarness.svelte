@@ -54,7 +54,7 @@
     | 'mobile-sheet'
     | 'mobile-summary'
 
-  let { target } = $props<{ target: Target }>()
+  let { target }: { target: Target } = $props()
 
   let workflow = $state<Workflow>({ ...workflowFixture })
   let databaseWorkflow = $state<Workflow>({ ...databaseWorkflowFixture })

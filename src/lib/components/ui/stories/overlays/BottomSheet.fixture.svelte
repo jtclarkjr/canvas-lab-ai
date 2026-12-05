@@ -2,7 +2,7 @@
   import Button from '../../actions/Button.svelte'
   import BottomSheet from '../../overlays/BottomSheet.svelte'
 
-  let { initialOpen = false } = $props<{ initialOpen?: boolean }>()
+  let { initialOpen = false }: { initialOpen?: boolean } = $props()
   let open = $state(false)
 
   $effect(() => {

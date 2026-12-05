@@ -4,10 +4,13 @@
   import IconButton from '../../actions/IconButton.svelte'
   import Drawer from '../../overlays/Drawer.svelte'
 
-  let { initialOpen = false, widthClass = undefined } = $props<{
+  let {
+    initialOpen = false,
+    widthClass = undefined
+  }: {
     initialOpen?: boolean
     widthClass?: string
-  }>()
+  } = $props()
 
   let open = $state(false)
   $effect(() => {

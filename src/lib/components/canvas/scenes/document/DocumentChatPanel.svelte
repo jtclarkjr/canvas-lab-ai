@@ -38,7 +38,7 @@
     savedDocuments,
     contextDocumentIds,
     onToggleContext
-  } = $props<{
+  }: {
     initialMessages: UIMessage[]
     buildBody: () => Record<string, unknown>
     canModify: boolean
@@ -60,7 +60,7 @@
     savedDocuments: SceneDocumentListItem[]
     contextDocumentIds: string[]
     onToggleContext: (documentId: string) => void
-  }>()
+  } = $props()
 
   const chat = new Chat({
     // svelte-ignore state_referenced_locally -- history seeds the chat once;

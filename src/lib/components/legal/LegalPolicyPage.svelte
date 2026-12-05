@@ -6,9 +6,11 @@
     LegalPolicySection
   } from '#lib/legal/policies/types.js'
 
-  let { policy } = $props<{
+  let {
+    policy
+  }: {
     policy: LegalPolicy
-  }>()
+  } = $props()
 
   type TocEntry = {
     id: string

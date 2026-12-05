@@ -3,9 +3,11 @@
   import { IconButton } from '#lib/components/ui/index.js'
   import { useCanvasChatStore } from '#lib/stores/chat/canvas-chat.svelte.js'
 
-  let { buttonEl = $bindable(null) } = $props<{
+  let {
+    buttonEl = $bindable(null)
+  }: {
     buttonEl?: HTMLButtonElement | null
-  }>()
+  } = $props()
 
   const store = useCanvasChatStore()
 </script>

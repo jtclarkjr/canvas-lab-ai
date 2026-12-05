@@ -9,7 +9,7 @@
     cancelLabel = 'Cancel',
     destructive = true,
     onConfirm
-  } = $props<{
+  }: {
     open?: boolean
     title: string
     message: string
@@ -17,7 +17,7 @@
     cancelLabel?: string
     destructive?: boolean
     onConfirm: () => void
-  }>()
+  } = $props()
 
   function handleConfirm() {
     open = false

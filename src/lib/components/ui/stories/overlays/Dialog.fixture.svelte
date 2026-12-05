@@ -8,13 +8,13 @@
     description = 'Choose who can access this canvas.',
     showClose = true,
     closeOnOutside = true
-  } = $props<{
+  }: {
     initialOpen?: boolean
     title?: string
     description?: string
     showClose?: boolean
     closeOnOutside?: boolean
-  }>()
+  } = $props()
 
   let open = $state(false)
 

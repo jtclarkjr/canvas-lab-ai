@@ -39,11 +39,11 @@
     initialCanvases = [],
     initialError = null,
     user = null
-  } = $props<{
+  }: {
     initialCanvases?: Canvas[]
     initialError?: string | null
     user?: { id: string; isAnonymous?: boolean } | null
-  }>()
+  } = $props()
 
   function getInitialCanvases() {
     return initialCanvases

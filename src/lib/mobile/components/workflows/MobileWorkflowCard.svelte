@@ -31,7 +31,7 @@
     onActivate,
     onOpen,
     onDelete
-  } = $props<{
+  }: {
     workflow: CanvasWorkflow
     camera: Camera
     interactive: boolean
@@ -41,7 +41,7 @@
     onActivate: (workflowId: string) => void
     onOpen: (workflowId: string) => void
     onDelete: (workflowId: string) => void
-  }>()
+  } = $props()
 
   const isDatabase = $derived(isDatabaseFlowDefinition(workflow.definition))
   const countLabel = $derived.by(() => {

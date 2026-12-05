@@ -1,10 +1,13 @@
 <script lang="ts">
   import { LoaderCircle } from 'lucide-svelte'
 
-  let { title, content } = $props<{
+  let {
+    title,
+    content
+  }: {
     title: string
     content: string
-  }>()
+  } = $props()
 
   let scrollEl = $state<HTMLDivElement | null>(null)
 

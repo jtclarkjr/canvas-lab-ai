@@ -10,13 +10,17 @@
     DatabaseTable
   } from '#lib/workflows/database/schema.js'
 
-  let { definition, canModify, onDefinitionChange } = $props<{
+  let {
+    definition,
+    canModify,
+    onDefinitionChange
+  }: {
     definition: DatabaseFlowDefinition
     canModify: boolean
     onDefinitionChange: (
       definition: DatabaseFlowDefinition
     ) => void | Promise<void>
-  }>()
+  } = $props()
 
   function patchDefinition(
     updater: (definition: DatabaseFlowDefinition) => DatabaseFlowDefinition

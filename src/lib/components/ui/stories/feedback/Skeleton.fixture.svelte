@@ -1,7 +1,7 @@
 <script lang="ts">
   import Skeleton from '../../feedback/Skeleton.svelte'
 
-  let { animated = true } = $props<{ animated?: boolean }>()
+  let { animated = true }: { animated?: boolean } = $props()
 </script>
 
 <div class="grid max-w-md gap-5 p-6">

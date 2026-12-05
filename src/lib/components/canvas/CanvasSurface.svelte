@@ -86,7 +86,7 @@
     elements,
     selection,
     handlers
-  } = $props<{
+  }: {
     svgEl?: SVGSVGElement | null
     camera: Camera
     canEdit: boolean
@@ -96,7 +96,7 @@
     elements: CanvasSurfaceElements
     selection: CanvasSurfaceSelection
     handlers: CanvasSurfaceHandlers
-  }>()
+  } = $props()
 
   const pointerEvents = $derived(
     canEdit &&

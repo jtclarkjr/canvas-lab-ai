@@ -19,11 +19,11 @@
     id,
     labelledby,
     getCurrentTime = Date.now
-  } = $props<{
+  }: {
     id: string
     labelledby: string
     getCurrentTime?: () => number
-  }>()
+  } = $props()
 
   let usage = $state<PromptAiUsageResponse | null>(null)
   let loading = $state(false)
