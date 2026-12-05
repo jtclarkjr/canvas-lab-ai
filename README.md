@@ -75,7 +75,7 @@ vp preview      # Preview production build
 For Svelte diagnostics and formatting:
 
 ```sh
-vp dlx sv check
+vp run check
 vp fmt . --write
 ```
 
