@@ -22,7 +22,7 @@
     initialScenes,
     initialWorkflows,
     workflowEnabled = false
-  } = $props<{
+  }: {
     canvasId: string
     userId: string
     userEmail?: string | null
@@ -35,7 +35,7 @@
     initialScenes?: Scene[]
     initialWorkflows?: Workflow[]
     workflowEnabled?: boolean
-  }>()
+  } = $props()
 
   const deviceProfileStore = createWorkspaceDeviceProfile()
   const deviceProfile = $derived(deviceProfileStore.profile)

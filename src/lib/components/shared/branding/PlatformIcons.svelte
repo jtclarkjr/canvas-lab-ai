@@ -3,10 +3,13 @@
 </script>
 
 <script lang="ts">
-  let { provider, size = 'md' } = $props<{
+  let {
+    provider,
+    size = 'md'
+  }: {
     provider: 'github' | 'google' | 'apple'
     size?: IconSize
-  }>()
+  } = $props()
 
   const sizeClass = $derived(size === 'sm' ? 'h-4 w-4' : 'h-5 w-5')
 </script>

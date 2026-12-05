@@ -13,7 +13,9 @@
 
   const CANVAS_ENTRY_TRANSITION_HOLD_MS = 80
 
-  let { data } = $props<{
+  let {
+    data
+  }: {
     data: {
       canvasId: string
       userId?: string
@@ -31,7 +33,7 @@
         | { state: 'no-access' }
         | { state: 'not-found' }
     }
-  }>()
+  } = $props()
 
   let showCanvasEntryTransition = $state(true)
   const canShowCanvasEntryTransition = $derived(

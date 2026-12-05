@@ -9,13 +9,13 @@
     onToggle,
     disabled = false,
     side = 'bottom'
-  } = $props<{
+  }: {
     savedDocuments: SceneDocumentListItem[]
     selectedIds: string[]
     onToggle: (documentId: string) => void
     disabled?: boolean
     side?: 'top' | 'bottom'
-  }>()
+  } = $props()
 
   let open = $state(false)
 </script>

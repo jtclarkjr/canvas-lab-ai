@@ -29,10 +29,13 @@
   } from '#lib/conference/schema.js'
   import { Drawer, IconButton } from '#lib/components/ui/index.js'
 
-  let { open = $bindable(false), canvasId } = $props<{
+  let {
+    open = $bindable(false),
+    canvasId
+  }: {
     open?: boolean
     canvasId: string
-  }>()
+  } = $props()
 
   let sessions = $state<CallSession[]>([])
   let selectedSessionId = $state<string | null>(null)

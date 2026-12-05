@@ -47,7 +47,7 @@
     initialPrompt,
     onInitialPromptSent,
     onBroadcastActivity
-  } = $props<{
+  }: {
     canvasId: string
     scene: Scene
     userId: string
@@ -60,7 +60,7 @@
     initialPrompt: string | null
     onInitialPromptSent: () => void
     onBroadcastActivity: (kind: SceneActivityKind, textDelta?: string) => void
-  }>()
+  } = $props()
 
   const messagesCache = new Map<string, UIMessage[]>()
 

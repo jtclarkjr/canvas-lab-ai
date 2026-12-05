@@ -13,12 +13,12 @@
     data,
     selected = false,
     deletable = true
-  } = $props<{
+  }: {
     id: string
     data: DatabaseTableNodeData
     selected?: boolean
     deletable?: boolean
-  }>()
+  } = $props()
 
   const { deleteElements } = useSvelteFlow<DatabaseFlowNode, DatabaseFlowEdge>()
 

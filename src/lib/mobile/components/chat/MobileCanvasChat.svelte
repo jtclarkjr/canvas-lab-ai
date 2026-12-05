@@ -3,10 +3,13 @@
   import { useCanvasConferenceStoreOptional } from '#lib/stores/conference/index.svelte.js'
   import MobileCanvasChatWindow from '#lib/mobile/components/chat/MobileCanvasChatWindow.svelte'
 
-  let { canvasId, userId } = $props<{
+  let {
+    canvasId,
+    userId
+  }: {
     canvasId: string
     userId: string
-  }>()
+  } = $props()
 
   const store = useCanvasChatStore()
   const conference = useCanvasConferenceStoreOptional()

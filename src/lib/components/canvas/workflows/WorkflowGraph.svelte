@@ -15,6 +15,7 @@
   import WorkflowNode from '#lib/components/canvas/workflows/WorkflowNode.svelte'
   import {
     createWorkflowStep,
+    isWorkflowGraphDefinition,
     workflowDefinitionFromFlow,
     workflowDefinitionToFlow
   } from '#lib/workflows/definition.js'
@@ -29,12 +30,17 @@
   } from '#lib/workflows/schema.js'
   import { theme } from '#lib/stores/shared/theme.svelte.js'
 
-  let { workflow, canEdit, lockedLabel, onDefinitionChange } = $props<{
+  let {
+    workflow,
+    canEdit,
+    lockedLabel,
+    onDefinitionChange
+  }: {
     workflow: Workflow
     canEdit: boolean
     lockedLabel?: string
     onDefinitionChange: (definition: WorkflowDefinition) => void | Promise<void>
-  }>()
+  } = $props()
 
   let nodes = $state<WorkflowFlowNode[]>([])
   let edges = $state<WorkflowFlowEdge[]>([])
@@ -145,13 +151,11 @@
   }
 
   function addStep(type: WorkflowStepType) {
-    if (!canEdit) return
+    const definition = workflow.definition
+    if (!canEdit || !isWorkflowGraphDefinition(definition)) return
     emitDefinition({
-      ...workflow.definition,
-      steps: [
-        ...workflow.definition.steps,
-        createWorkflowStep(workflow.definition, type)
-      ]
+      ...definition,
+      steps: [...definition.steps, createWorkflowStep(definition, type)]
     })
   }
 </script>

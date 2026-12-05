@@ -19,7 +19,7 @@
     onShare,
     onOpenCallSessions,
     onFollowMember
-  } = $props<{
+  }: {
     canvasId: string
     role: CanvasRole
     members: DisplayMember[]
@@ -30,7 +30,7 @@
     onShare: () => void
     onOpenCallSessions: () => void
     onFollowMember: (memberId: string | null) => void
-  }>()
+  } = $props()
 
   let membersOpen = $state(false)
 

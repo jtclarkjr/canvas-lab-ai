@@ -69,7 +69,7 @@
     onPatchWorkflowYaml,
     onPatchWorkflowNotes,
     onPatchWorkflowSettings
-  } = $props<{
+  }: {
     canvasId: string
     workflows: Workflow[]
     focusedWorkflow: Workflow | null
@@ -106,7 +106,7 @@
       workflowId: string,
       settings: WorkflowSettings
     ) => Promise<Workflow | null>
-  }>()
+  } = $props()
 
   const interactive = $derived(mode === 'workflows')
   const canActivateFrames = $derived(
@@ -176,6 +176,10 @@
     onDeleteWorkflow(deleteWorkflowId)
     deleteWorkflowId = null
   }
+
+  async function renameWorkflow(workflowId: string, title: string) {
+    await onPatchWorkflow(workflowId, { title })
+  }
 </script>
 
 <div class="pointer-events-none absolute inset-0 z-10">
@@ -193,9 +197,10 @@
       onFocus={onFocusWorkflow}
       onMaximize={maximizeWorkflow}
       onDelete={requestDeleteWorkflow}
-      onRename={(workflowId, title) => onPatchWorkflow(workflowId, { title })}
-      onDefinitionChange={(definition) =>
-        onPatchWorkflowDefinition(workflow.id, definition)}
+      onRename={renameWorkflow}
+      onDefinitionChange={async (definition) => {
+        await onPatchWorkflowDefinition(workflow.id, definition)
+      }}
     />
   {/each}
 </div>
@@ -207,9 +212,10 @@
     canModify={canModifyWorkflow(fullscreenWorkflow.id)}
     onMinimize={minimizeFullscreenWorkflow}
     onDelete={requestDeleteWorkflow}
-    onRename={(workflowId, title) => onPatchWorkflow(workflowId, { title })}
-    onDefinitionChange={(definition) =>
-      onPatchWorkflowDefinition(fullscreenWorkflow.id, definition)}
+    onRename={renameWorkflow}
+    onDefinitionChange={async (definition) => {
+      await onPatchWorkflowDefinition(fullscreenWorkflow.id, definition)
+    }}
   />
 {/if}
 

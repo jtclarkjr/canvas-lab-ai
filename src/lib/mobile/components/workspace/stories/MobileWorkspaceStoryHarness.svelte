@@ -5,7 +5,7 @@
 
   type Target = 'workspace' | 'view' | 'request-access' | 'chrome'
 
-  let { target } = $props<{ target: Target }>()
+  let { target }: { target: Target } = $props()
 
   const canvasId = 'canvas-mobile-story'
   const userId = 'user-story'

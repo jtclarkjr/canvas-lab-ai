@@ -11,7 +11,7 @@
     onNewDraft,
     onPromote,
     onDelete
-  } = $props<{
+  }: {
     documents: SceneDocumentListItem[]
     activeDocumentId: string | null
     canModify: boolean
@@ -19,7 +19,7 @@
     onNewDraft: () => void
     onPromote: (documentId: string) => void
     onDelete: (documentId: string) => void
-  }>()
+  } = $props()
 
   const drafts = $derived(
     documents.filter((doc: SceneDocumentListItem) => doc.status === 'draft')

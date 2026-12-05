@@ -27,7 +27,7 @@
     onColorChange,
     onListStyleChange,
     isVisible
-  } = $props<{
+  }: {
     fontSize: number
     isBold: boolean
     isItalic: boolean
@@ -41,7 +41,7 @@
     onColorChange: (color: string) => void
     onListStyleChange: (style: Exclude<ListStyle, 'none'>) => void
     isVisible: boolean
-  }>()
+  } = $props()
 
   let mobileOptionsOpen = $state(false)
   let mobileToolbarEl = $state<HTMLDivElement | null>(null)

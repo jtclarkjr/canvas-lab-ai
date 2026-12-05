@@ -8,13 +8,13 @@
     size = 'md',
     disabled = false,
     loading = false
-  } = $props<{
+  }: {
     label?: string
     variant?: ButtonVariant
     size?: ButtonSize
     disabled?: boolean
     loading?: boolean
-  }>()
+  } = $props()
 
   let presses = $state(0)
 </script>

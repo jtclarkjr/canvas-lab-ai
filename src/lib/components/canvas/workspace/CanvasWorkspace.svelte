@@ -42,7 +42,7 @@
     initialScenes,
     initialWorkflows,
     workflowEnabled = false
-  } = $props<{
+  }: {
     canvasId: string
     userId: string
     userEmail?: string | null
@@ -55,7 +55,7 @@
     initialScenes?: Scene[]
     initialWorkflows?: Workflow[]
     workflowEnabled?: boolean
-  }>()
+  } = $props()
 
   // svelte-ignore state_referenced_locally -- route usage provides context;
   // this fallback only supports isolated component renders/tests.

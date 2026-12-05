@@ -26,7 +26,7 @@
     initialWorkflows,
     workflowEnabled = false,
     deviceProfile
-  } = $props<{
+  }: {
     canvasId: string
     userId: string
     userEmail?: string | null
@@ -40,7 +40,7 @@
     initialWorkflows?: Workflow[]
     workflowEnabled?: boolean
     deviceProfile: WorkspaceDeviceProfile
-  }>()
+  } = $props()
 
   // svelte-ignore state_referenced_locally -- route usage provides context;
   // this fallback only supports isolated component renders/tests.

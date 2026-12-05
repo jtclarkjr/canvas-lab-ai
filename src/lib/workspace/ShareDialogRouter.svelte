@@ -16,7 +16,7 @@
     deviceProfile,
     onRequestResolved,
     onVisibilityChange
-  } = $props<{
+  }: {
     open?: boolean
     canvasId: string
     canvasTitle?: string
@@ -27,7 +27,7 @@
     deviceProfile: WorkspaceDeviceProfile
     onRequestResolved?: (requestId: string) => void
     onVisibilityChange?: (visibility: CanvasVisibility) => Promise<void> | void
-  }>()
+  } = $props()
 </script>
 
 {#if deviceProfile.shell === 'phone'}

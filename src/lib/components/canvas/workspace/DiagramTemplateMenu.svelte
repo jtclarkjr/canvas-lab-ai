@@ -2,10 +2,13 @@
   import { diagramTemplates } from '#lib/canvas/temple/consts.js'
   import type { DiagramTemplateId } from '#lib/canvas/temple/types.js'
 
-  let { onTemplateInsert, onClose } = $props<{
+  let {
+    onTemplateInsert,
+    onClose
+  }: {
     onTemplateInsert: (templateId: DiagramTemplateId) => void
     onClose: () => void
-  }>()
+  } = $props()
 
   function insertTemplate(templateId: DiagramTemplateId) {
     onTemplateInsert(templateId)

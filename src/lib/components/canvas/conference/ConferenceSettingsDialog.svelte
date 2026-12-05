@@ -6,9 +6,11 @@
   import { attachTrack } from '#lib/components/canvas/conference/media-actions.js'
   import { useCanvasConferenceStore } from '#lib/stores/conference/index.svelte.js'
 
-  let { getBackgroundThumbnail = bgThumbnailUrl } = $props<{
+  let {
+    getBackgroundThumbnail = bgThumbnailUrl
+  }: {
     getBackgroundThumbnail?: typeof bgThumbnailUrl
-  }>()
+  } = $props()
 
   const store = useCanvasConferenceStore()
 

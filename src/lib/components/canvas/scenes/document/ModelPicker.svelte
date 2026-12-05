@@ -9,13 +9,13 @@
     disabled = false,
     side = 'bottom',
     compact = false
-  } = $props<{
+  }: {
     modelId: string
     onModelChange: (modelId: string) => void
     disabled?: boolean
     side?: 'top' | 'bottom'
     compact?: boolean
-  }>()
+  } = $props()
 
   let open = $state(false)
 

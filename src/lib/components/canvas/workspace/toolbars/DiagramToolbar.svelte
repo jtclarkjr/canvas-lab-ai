@@ -42,7 +42,7 @@
     onEndArrowChange,
     onTemplateInsert,
     onArrange
-  } = $props<{
+  }: {
     formatting: DiagramFormatting
     selectedTool: Tool
     selectedCount: number
@@ -60,7 +60,7 @@
     onEndArrowChange: (arrowhead: Arrowhead) => void
     onTemplateInsert?: (templateId: DiagramTemplateId) => void
     onArrange: (action: 'front' | 'forward' | 'backward' | 'back') => void
-  }>()
+  } = $props()
 
   let templateMenuEl = $state<HTMLDivElement | null>(null)
   let isTemplateMenuOpen = $state(false)

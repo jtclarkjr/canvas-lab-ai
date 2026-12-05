@@ -15,11 +15,11 @@
     canvasId,
     isPublicViewer = false,
     isAnonymousPublicViewer = false
-  } = $props<{
+  }: {
     canvasId: string
     isPublicViewer?: boolean
     isAnonymousPublicViewer?: boolean
-  }>()
+  } = $props()
 
   let request = $state<AccessRequest | null>(null)
   let isLoading = $state(true)

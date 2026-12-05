@@ -3,7 +3,7 @@
   import CanvasAssistantThread from '#lib/components/canvas/chat/CanvasAssistantThread.svelte'
   import { ChatLoadingSkeleton } from '#lib/components/shared/chat/index.js'
 
-  let { canvasId } = $props<{ canvasId: string }>()
+  let { canvasId }: { canvasId: string } = $props()
 
   const store = useCanvasChatStore()
 </script>

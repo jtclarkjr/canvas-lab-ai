@@ -1,5 +1,18 @@
 import { expect, test } from '@playwright/test'
 
+test.beforeEach(async ({ browserName, page }) => {
+  if (browserName !== 'firefox') return
+
+  // shortcut: use the separate axe suite until Playwright ships Firefox rev 1575+ (microsoft/playwright#43967).
+  await page.addInitScript(() => {
+    const url = new URL(location.href)
+    if (url.pathname !== '/iframe.html') return
+
+    url.searchParams.set('globals', 'a11y.manual:!true')
+    history.replaceState(null, '', url)
+  })
+})
+
 test('dialog traps focus, closes on Escape, and restores the trigger', async ({
   page
 }) => {

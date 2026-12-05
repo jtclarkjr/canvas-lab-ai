@@ -16,11 +16,15 @@
   import CanvasChatComposer from '#lib/components/canvas/chat/CanvasChatComposer.svelte'
   import { VirtualizedMessageList } from '#lib/components/shared/collections/index.js'
 
-  let { canvasId, threadId, initialMessages } = $props<{
+  let {
+    canvasId,
+    threadId,
+    initialMessages
+  }: {
     canvasId: string
     threadId: string
     initialMessages: UIMessage[]
-  }>()
+  } = $props()
 
   const store = useCanvasChatStore()
 

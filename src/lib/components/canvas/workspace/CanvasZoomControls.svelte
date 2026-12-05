@@ -1,12 +1,17 @@
 <script lang="ts">
   import type { Camera } from '#lib/canvas/types.js'
 
-  let { camera, onZoomIn, onZoomOut, onReset } = $props<{
+  let {
+    camera,
+    onZoomIn,
+    onZoomOut,
+    onReset
+  }: {
     camera: Camera
     onZoomIn: () => void
     onZoomOut: () => void
     onReset: () => void
-  }>()
+  } = $props()
 </script>
 
 <div

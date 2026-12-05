@@ -29,12 +29,17 @@
   } from '#lib/workflows/database/types.js'
   import type { Workflow, WorkflowDefinition } from '#lib/workflows/schema.js'
 
-  let { workflow, canEdit, lockedLabel, onDefinitionChange } = $props<{
+  let {
+    workflow,
+    canEdit,
+    lockedLabel,
+    onDefinitionChange
+  }: {
     workflow: Workflow
     canEdit: boolean
     lockedLabel?: string
     onDefinitionChange: (definition: WorkflowDefinition) => void | Promise<void>
-  }>()
+  } = $props()
 
   let nodes = $state<DatabaseFlowNode[]>([])
   let edges = $state<DatabaseFlowEdge[]>([])

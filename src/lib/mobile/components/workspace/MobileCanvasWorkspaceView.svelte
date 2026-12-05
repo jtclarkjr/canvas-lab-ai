@@ -21,14 +21,14 @@
     sceneDocumentsStore,
     svgEl = $bindable(null),
     textInputEl = $bindable(null)
-  } = $props<{
+  }: {
     workspace: CanvasWorkspaceStore
     userId: string
     deviceProfile: WorkspaceDeviceProfile
     sceneDocumentsStore: SceneDocumentsStore
     svgEl?: SVGSVGElement | null
     textInputEl?: HTMLTextAreaElement | null
-  }>()
+  } = $props()
 </script>
 
 <div class="absolute inset-0 screen-grid"></div>

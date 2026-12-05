@@ -16,11 +16,15 @@
   import MobileCanvasChatComposer from '#lib/mobile/components/chat/MobileCanvasChatComposer.svelte'
   import { VirtualizedMessageList } from '#lib/components/shared/collections/index.js'
 
-  let { canvasId, threadId, initialMessages } = $props<{
+  let {
+    canvasId,
+    threadId,
+    initialMessages
+  }: {
     canvasId: string
     threadId: string
     initialMessages: UIMessage[]
-  }>()
+  } = $props()
 
   const store = useCanvasChatStore()
   let webSearch = $state(true)

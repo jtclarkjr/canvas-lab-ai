@@ -1,7 +1,7 @@
 <script lang="ts">
   import VirtualizedMessageList from '../../collections/VirtualizedMessageList.svelte'
 
-  let { count = 100 } = $props<{ count?: number }>()
+  let { count = 100 }: { count?: number } = $props()
   const items = $derived(
     Array.from({ length: count }, (_, index) => ({
       id: `message-${index + 1}`,

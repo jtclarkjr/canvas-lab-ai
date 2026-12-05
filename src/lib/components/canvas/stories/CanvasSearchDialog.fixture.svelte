@@ -3,7 +3,7 @@
   import CanvasSearchDialog from '../CanvasSearchDialog.svelte'
   import { ownerCanvas, sharedCanvas } from '../home/stories/fixtures'
 
-  let { loading = false } = $props<{ loading?: boolean }>()
+  let { loading = false }: { loading?: boolean } = $props()
   let open = $state(true)
   let selected = $state('None')
 </script>

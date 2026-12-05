@@ -7,13 +7,13 @@
     interactive = false,
     selected = false,
     asChild = false
-  } = $props<{
+  }: {
     variant?: 'default' | 'muted' | 'glass'
     padding?: 'none' | 'sm' | 'md' | 'lg'
     interactive?: boolean
     selected?: boolean
     asChild?: boolean
-  }>()
+  } = $props()
 </script>
 
 {#snippet content()}

@@ -3,10 +3,13 @@
   import ToastViewport from '../../feedback/ToastViewport.svelte'
   import { toast } from '#lib/stores/shared/toast.svelte.js'
 
-  let { variant = 'default', withAction = true } = $props<{
+  let {
+    variant = 'default',
+    withAction = true
+  }: {
     variant?: 'default' | 'error'
     withAction?: boolean
-  }>()
+  } = $props()
 
   let actionCount = $state(0)
 

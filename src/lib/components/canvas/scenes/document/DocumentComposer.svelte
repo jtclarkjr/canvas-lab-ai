@@ -19,7 +19,7 @@
     contextDocumentIds,
     onToggleContext,
     onSend
-  } = $props<{
+  }: {
     disabled?: boolean
     isStreaming?: boolean
     floating?: boolean
@@ -31,7 +31,7 @@
     contextDocumentIds: string[]
     onToggleContext: (documentId: string) => void
     onSend: (text: string) => void
-  }>()
+  } = $props()
 
   // Docked composers sit at the bottom edge, so popovers must open upward.
   const popoverSide = $derived(floating ? 'bottom' : 'top')

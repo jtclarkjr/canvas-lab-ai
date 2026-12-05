@@ -5,10 +5,13 @@
   import type { CursorEventPayload } from '#lib/workspace/types.js'
   import { getWorkspaceAvatarInitials } from '#lib/workspace/presence-identity.js'
 
-  let { cursors, camera } = $props<{
+  let {
+    cursors,
+    camera
+  }: {
     cursors: Record<string, CursorEventPayload>
     camera: Camera
-  }>()
+  } = $props()
 
   function cursorEntries() {
     return Object.entries(cursors) as Array<[string, CursorEventPayload]>

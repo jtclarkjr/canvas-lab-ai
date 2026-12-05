@@ -2,10 +2,13 @@
   import { Button } from '#lib/components/ui/index.js'
   import ConfirmDialog from '../../feedback/ConfirmDialog.svelte'
 
-  let { initialOpen = false, destructive = true } = $props<{
+  let {
+    initialOpen = false,
+    destructive = true
+  }: {
     initialOpen?: boolean
     destructive?: boolean
-  }>()
+  } = $props()
 
   let open = $state(false)
   let result = $state('No decision')

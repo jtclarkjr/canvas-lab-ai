@@ -4,7 +4,7 @@
   import { isDatabaseFlowDefinition } from '#lib/workflows/database/definition.js'
   import { Card } from '#lib/components/ui/index.js'
 
-  let { workflow } = $props<{ workflow: CanvasWorkflow }>()
+  let { workflow }: { workflow: CanvasWorkflow } = $props()
 </script>
 
 <div class="h-full overflow-y-auto px-4 py-3">

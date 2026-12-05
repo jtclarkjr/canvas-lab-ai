@@ -7,11 +7,11 @@
     open = $bindable(false),
     authConfig,
     redirectTo = '/'
-  } = $props<{
+  }: {
     open?: boolean
     authConfig: AuthConfig
     redirectTo?: string
-  }>()
+  } = $props()
 </script>
 
 <Modal bind:open title="Welcome" eyebrow="" widthClass="max-w-md">

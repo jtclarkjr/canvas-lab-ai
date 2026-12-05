@@ -1,7 +1,7 @@
 <script lang="ts">
   import Popover from '../../overlays/Popover.svelte'
 
-  let { initialOpen = false } = $props<{ initialOpen?: boolean }>()
+  let { initialOpen = false }: { initialOpen?: boolean } = $props()
   let open = $state(false)
   let selected = $state('Newest first')
 
