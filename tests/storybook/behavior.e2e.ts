@@ -1,5 +1,18 @@
 import { expect, test } from '@playwright/test'
 
+test.beforeEach(async ({ browserName, page }) => {
+  if (browserName !== 'firefox') return
+
+  // shortcut: use the separate axe suite until Playwright ships Firefox rev 1575+ (microsoft/playwright#43967).
+  await page.addInitScript(() => {
+    const url = new URL(location.href)
+    if (url.pathname !== '/iframe.html') return
+
+    url.searchParams.set('globals', 'a11y.manual:!true')
+    history.replaceState(null, '', url)
+  })
+})
+
 test('dialog traps focus, closes on Escape, and restores the trigger', async ({
   page
 }) => {
@@ -111,11 +124,9 @@ test('drawer traps focus, closes on Escape, and restores its trigger', async ({
   await expect(trigger).toBeFocused()
 })
 
-test('bottom sheet supports drag dismissal', async ({ browserName, page }) => {
-  // shortcut: run axe separately in Firefox until Playwright ships rev 1575+ (microsoft/playwright#43967).
-  const globals = browserName === 'firefox' ? '&globals=a11y.manual:!true' : ''
+test('bottom sheet supports drag dismissal', async ({ page }) => {
   await page.goto(
-    `/iframe.html?id=ui-overlays-bottomsheet--open&viewMode=story${globals}`
+    '/iframe.html?id=ui-overlays-bottomsheet--open&viewMode=story'
   )
   const sheet = page.getByRole('dialog', { name: 'Mobile details' })
   await expect(sheet).toBeVisible()

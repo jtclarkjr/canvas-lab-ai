@@ -100,7 +100,7 @@
                 : own
                   ? 'bg-foreground font-medium text-background'
                   : 'border border-border/60 bg-background/80 text-foreground'
-            } ${entry.status === 'pending' ? 'opacity-60' : ''}`}
+            } ${entry.status === 'pending' ? 'opacity-80' : ''}`}
           >
             {#each segs as seg}{#if seg.hi}<mark
                   class={`rounded-md px-1.5 py-0.5 font-semibold not-italic ${
