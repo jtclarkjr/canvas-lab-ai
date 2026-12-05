@@ -11,8 +11,8 @@
     "build": "vp build",
     "preview": "vp preview",
     "prepare": "vp config && svelte-kit sync || echo ''",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.svelte-check.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.svelte-check.json --watch",
     "check:components": "node scripts/check-component-architecture.mjs",
     "storybook": "storybook dev -p 6006 --no-open",
     "storybook:build": "storybook build",
@@ -70,7 +70,8 @@
     "@storybook/addon-vitest": "^10.6.10",
     "@storybook/sveltekit": "^10.6.10",
     "@sveltejs/adapter-vercel": "^7.0.5",
-    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/kit": "3.5.0",
+    "@sveltejs/ts-content-mapper": "file:vendor/ts71/sveltejs-ts-content-mapper-0.2.0.tgz",
     "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^25.9.12",
@@ -82,13 +83,15 @@
     "sirv-cli": "^3.0.1",
     "storybook": "^10.6.10",
     "svelte": "^5.59.2",
-    "svelte-check": "^4.7.9",
-    "typescript": "^6.0.3",
+    "svelte-check": "file:vendor/ts71/svelte-check-4.8.0.tgz",
+    "typescript": "7.1.1-rc",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vite-plus": "1.8.0",
     "vitest": "5.1.1"
   },
   "overrides": {
+    "@sveltejs/load-config": "file:vendor/ts71/sveltejs-load-config-0.2.4.tgz",
+    "svelte2tsx": "file:vendor/ts71/svelte2tsx-0.7.65.tgz",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vitest": "5.1.1",
     "postcss": ">=8.5.10"
@@ -102,5 +105,8 @@
   "imports": {
     "#lib": "./src/lib/index.js",
     "#lib/*": "./src/lib/*"
+  },
+  "patchedDependencies": {
+    "@storybook/svelte-vite@10.6.10": "patches/@storybook%2Fsvelte-vite@10.6.10.patch"
   }
 }
