@@ -6,11 +6,11 @@
     initialEditing = false,
     initialMenuOpen = false,
     isOpening = false
-  } = $props<{
+  }: {
     initialEditing?: boolean
     initialMenuOpen?: boolean
     isOpening?: boolean
-  }>()
+  } = $props()
 
   let isEditingTitle = $state(false)
   let editingTitle = $state(ownerCanvas.title)

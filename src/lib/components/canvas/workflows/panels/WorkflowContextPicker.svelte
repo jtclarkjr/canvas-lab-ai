@@ -15,7 +15,7 @@
     onIncludeLinkedScenesChange,
     onToggleScene,
     onToggleDocument
-  } = $props<{
+  }: {
     scenes: Scene[]
     savedDocuments: SceneDocumentListItem[]
     includeLinkedScenes: boolean
@@ -27,7 +27,7 @@
     onIncludeLinkedScenesChange: (checked: boolean) => void
     onToggleScene: (sceneId: string) => void
     onToggleDocument: (documentId: string) => void
-  }>()
+  } = $props()
 
   let open = $state(false)
 

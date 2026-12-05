@@ -2,10 +2,13 @@
   import { Panel, useStore } from '@xyflow/svelte'
   import { Lock, Unlock } from 'lucide-svelte'
 
-  let { canEdit, lockedLabel = 'Read-only' } = $props<{
+  let {
+    canEdit,
+    lockedLabel = 'Read-only'
+  }: {
     canEdit: boolean
     lockedLabel?: string
-  }>()
+  } = $props()
 
   let store = $derived(useStore())
   let isInteractive = $derived(

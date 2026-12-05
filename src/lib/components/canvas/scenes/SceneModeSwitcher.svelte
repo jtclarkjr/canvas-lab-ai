@@ -7,11 +7,11 @@
     mode,
     workflowEnabled = false,
     onModeChange
-  } = $props<{
+  }: {
     mode: WorkspaceMode
     workflowEnabled?: boolean
     onModeChange: (mode: WorkspaceMode) => void
-  }>()
+  } = $props()
 
   const MODE_BUTTON_WIDTH_REM = 6.5
   const MODE_ICON_WIDTH_REM = 2

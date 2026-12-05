@@ -11,6 +11,7 @@
   import { theme } from '#lib/stores/shared/theme.svelte.js'
   import { page } from '$app/state'
   import { onMount } from 'svelte'
+  import type { LayoutProps } from './$types'
 
   inject(
     {
@@ -28,9 +29,7 @@
     }
   })
 
-  let { children } = $props<{
-    children: () => unknown
-  }>()
+  let { children }: LayoutProps = $props()
 
   const headerlessRoutes = [
     '/login',

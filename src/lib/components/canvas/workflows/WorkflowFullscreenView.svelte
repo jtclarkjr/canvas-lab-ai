@@ -16,7 +16,7 @@
     onDelete,
     onRename,
     onDefinitionChange
-  } = $props<{
+  }: {
     workflow: Workflow
     canEdit: boolean
     canModify: boolean
@@ -24,7 +24,7 @@
     onDelete: (workflowId: string) => void
     onRename: (workflowId: string, title: string) => void | Promise<void>
     onDefinitionChange: (definition: WorkflowDefinition) => void | Promise<void>
-  }>()
+  } = $props()
 
   const isDatabase = $derived(isDatabaseFlowDefinition(workflow.definition))
   const countLabel = $derived.by(() => {

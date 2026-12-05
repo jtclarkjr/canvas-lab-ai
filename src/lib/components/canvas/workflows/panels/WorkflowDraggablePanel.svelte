@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Maximize2 } from 'lucide-svelte'
-  import { tick } from 'svelte'
+  import { tick, type Snippet } from 'svelte'
 
   type PanelSide = 'left' | 'right'
   type HeaderRenderProps = {
@@ -32,16 +32,16 @@
     launcher,
     header,
     children
-  } = $props<{
+  }: {
     side: PanelSide
     panelWidth: number
     fullscreen?: boolean
     ariaLabel: string
     openLabel: string
-    launcher?: () => unknown
-    header?: (props: HeaderRenderProps) => unknown
-    children?: () => unknown
-  }>()
+    launcher?: Snippet
+    header?: Snippet<[HeaderRenderProps]>
+    children?: Snippet
+  } = $props()
 
   let minimized = $state(false)
   let animating = $state(false)

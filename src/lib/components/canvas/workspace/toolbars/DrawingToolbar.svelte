@@ -14,7 +14,7 @@
     onHighlighterToggle,
     onHighlighterOpacityChange,
     isVisible
-  } = $props<{
+  }: {
     width: number
     color: string
     style: DrawStyle
@@ -26,7 +26,7 @@
     onHighlighterToggle: () => void
     onHighlighterOpacityChange: (opacity: number) => void
     isVisible: boolean
-  }>()
+  } = $props()
 
   function preventEditorBlur(event: MouseEvent) {
     event.preventDefault()

@@ -47,7 +47,7 @@
     onMessagesSnapshot,
     webSearch,
     onWebSearchToggle
-  } = $props<{
+  }: {
     initialMessages: UIMessage[]
     buildBody: () => Record<string, unknown>
     canModify: boolean
@@ -64,7 +64,7 @@
     onMessagesSnapshot: (messages: UIMessage[]) => void
     webSearch: boolean
     onWebSearchToggle: () => void
-  }>()
+  } = $props()
 
   const chat = new Chat({
     // svelte-ignore state_referenced_locally -- history seeds this keyed thread once.

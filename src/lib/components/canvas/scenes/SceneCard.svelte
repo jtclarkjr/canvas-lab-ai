@@ -28,7 +28,7 @@
     interactive,
     canActivate,
     onActivate
-  } = $props<{
+  }: {
     scene: Scene
     camera: Camera
     canModify: boolean
@@ -37,7 +37,7 @@
     interactive: boolean
     canActivate: boolean
     onActivate: (sceneId: string) => void
-  }>()
+  } = $props()
 
   const sceneType = $derived(getSceneType(scene.type))
   const TypeIcon = $derived(scene.type === 'notes' ? NotebookPen : FileText)

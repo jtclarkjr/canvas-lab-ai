@@ -4,10 +4,13 @@
   import CanvasChatLauncher from '#lib/components/canvas/chat/CanvasChatLauncher.svelte'
   import CanvasChatWindow from '#lib/components/canvas/chat/CanvasChatWindow.svelte'
 
-  let { canvasId, userId } = $props<{
+  let {
+    canvasId,
+    userId
+  }: {
     canvasId: string
     userId: string
-  }>()
+  } = $props()
 
   // Provided from CanvasWorkspace so the call's fullscreen view can embed
   // the chat panel too.

@@ -30,7 +30,7 @@
     isCreatingScene = false,
     onActivateScene,
     onCreateScene
-  } = $props<{
+  }: {
     scenes: Scene[]
     camera: Camera
     mode: WorkspaceMode
@@ -42,7 +42,7 @@
     isCreatingScene?: boolean
     onActivateScene: (sceneId: string) => void
     onCreateScene: () => void
-  }>()
+  } = $props()
 
   const canActivateCards = $derived(
     mode !== 'scenes' &&

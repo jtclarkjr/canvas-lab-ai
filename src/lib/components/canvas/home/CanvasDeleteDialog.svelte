@@ -8,12 +8,12 @@
     canvas,
     deleting,
     onConfirm
-  } = $props<{
+  }: {
     open?: boolean
     canvas: Canvas | null
     deleting: boolean
     onConfirm: () => void | Promise<void>
-  }>()
+  } = $props()
 </script>
 
 <Modal

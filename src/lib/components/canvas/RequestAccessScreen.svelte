@@ -14,7 +14,7 @@
   import type { AccessRequest } from '#lib/canvas/schema.js'
   import { Button } from '#lib/components/ui/index.js'
 
-  let { canvasId } = $props<{ canvasId: string }>()
+  let { canvasId }: { canvasId: string } = $props()
 
   let request = $state<AccessRequest | null>(null)
   let isLoading = $state(true)

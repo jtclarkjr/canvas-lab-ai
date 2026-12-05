@@ -48,7 +48,7 @@
     onPatchWorkflowYaml,
     onPatchWorkflowNotes,
     onPatchWorkflowSettings
-  } = $props<{
+  }: {
     canvasId: string
     workflows: Workflow[]
     focusedWorkflow: Workflow | null
@@ -83,7 +83,7 @@
       workflowId: string,
       settings: WorkflowSettings
     ) => Promise<Workflow | null>
-  }>()
+  } = $props()
 
   let fullscreenWorkflowId = $state<string | null>(null)
   const interactive = $derived(mode === 'workflows')

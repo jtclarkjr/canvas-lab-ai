@@ -35,7 +35,7 @@
     onPatchScene,
     onDeleteScene,
     onBroadcastActivity
-  } = $props<{
+  }: {
     canvasId: string
     scene: Scene
     userId: string
@@ -51,7 +51,7 @@
     onPatchScene: (patch: UpdateSceneInput) => Promise<void>
     onDeleteScene: () => void
     onBroadcastActivity: (kind: SceneActivityKind, textDelta?: string) => void
-  }>()
+  } = $props()
 
   let dialogEl = $state<HTMLDivElement | null>(null)
   let backdropEl = $state<HTMLDivElement | null>(null)

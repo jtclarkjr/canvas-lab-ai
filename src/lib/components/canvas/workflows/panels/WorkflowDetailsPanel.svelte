@@ -42,7 +42,7 @@
     onPatchWorkflow,
     onPatchYaml,
     onPatchNotes
-  } = $props<{
+  }: {
     canvasId: string
     workflow: Workflow
     canModify: boolean
@@ -50,7 +50,7 @@
     onPatchWorkflow: (patch: UpdateWorkflowInput) => Promise<Workflow | null>
     onPatchYaml: (configYaml: string) => Promise<Workflow | null>
     onPatchNotes: (notes: string) => Promise<Workflow | null>
-  }>()
+  } = $props()
 
   let activeTab = $state<PanelTab>('code')
   let yamlDraft = $state('')

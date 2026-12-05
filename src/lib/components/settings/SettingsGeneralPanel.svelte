@@ -5,14 +5,21 @@
   import type { Theme } from '#lib/stores/shared/types.js'
   import { Avatar } from '#lib/components/shared/identity/index.js'
 
-  let { id, labelledby, displayName, email, avatarUrl, initial } = $props<{
+  let {
+    id,
+    labelledby,
+    displayName,
+    email,
+    avatarUrl,
+    initial
+  }: {
     id: string
     labelledby: string
     displayName: string
     email: string
     avatarUrl: string | null
     initial: string
-  }>()
+  } = $props()
 
   function setTheme(event: Event) {
     theme.set((event.currentTarget as HTMLSelectElement).value as Theme)

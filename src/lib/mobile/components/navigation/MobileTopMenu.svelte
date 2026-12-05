@@ -34,7 +34,7 @@
     onShare,
     onTitleSave,
     onModeChange
-  } = $props<{
+  }: {
     canvases: Canvas[]
     activeCanvasId: string
     currentTitle: string
@@ -48,7 +48,7 @@
     onShare: () => void
     onTitleSave: (title: string) => void | Promise<void>
     onModeChange: (mode: WorkspaceMode) => void
-  }>()
+  } = $props()
 
   let titleInputEl = $state<HTMLInputElement | null>(null)
   let mobileMenuEl = $state<HTMLDivElement | null>(null)

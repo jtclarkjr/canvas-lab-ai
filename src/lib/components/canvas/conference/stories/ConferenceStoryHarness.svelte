@@ -60,7 +60,7 @@
     | 'mobile-sheet'
     | 'mobile-tile-grid'
 
-  let { target } = $props<{ target: Target }>()
+  let { target }: { target: Target } = $props()
 
   function initialViewMode(): ConferenceViewMode {
     if (target === 'mobile-minimized-chip') return 'bar'

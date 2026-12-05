@@ -14,11 +14,11 @@
     selectedTool,
     onToolChange,
     readOnly = false
-  } = $props<{
+  }: {
     selectedTool: Tool
     onToolChange: (tool: Tool) => void
     readOnly?: boolean
-  }>()
+  } = $props()
 
   const allTools = [
     { id: 'select' as Tool, icon: MousePointer2, label: 'Pointer' },

@@ -23,14 +23,14 @@
     onSave,
     onPromote,
     onBack
-  } = $props<{
+  }: {
     document: SceneDocument
     canModify: boolean
     isSaving?: boolean
     onSave: (title: string, markdown: string) => Promise<void> | void
     onPromote: () => void
     onBack: () => void
-  }>()
+  } = $props()
 
   function parseMarkdown(document: SceneDocument): string {
     const parsed = markdownDocumentContentSchema.safeParse(document.content)

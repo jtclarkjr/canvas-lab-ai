@@ -15,11 +15,11 @@
     selectedTool,
     onToolChange,
     readOnly = false
-  } = $props<{
+  }: {
     selectedTool: Tool
     onToolChange: (tool: Tool) => void
     readOnly?: boolean
-  }>()
+  } = $props()
 
   let isExpanded = $state(false)
 

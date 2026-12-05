@@ -6,11 +6,13 @@
   import { session } from '#lib/stores/shared/session.svelte.js'
   import { sanitizeRedirectTarget } from '#lib/utils.js'
 
-  let { data } = $props<{
+  let {
+    data
+  }: {
     data: {
       authConfig: AuthConfig
     }
-  }>()
+  } = $props()
 
   const redirectTo = $derived(
     sanitizeRedirectTarget(page.url.searchParams.get('redirect'))

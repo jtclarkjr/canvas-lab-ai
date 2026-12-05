@@ -52,7 +52,7 @@
     initialPrompt,
     onInitialPromptSent,
     onBroadcastActivity
-  } = $props<{
+  }: {
     canvasId: string
     scene: Scene
     userId: string
@@ -64,7 +64,7 @@
     initialPrompt: string | null
     onInitialPromptSent: () => void
     onBroadcastActivity: (kind: SceneActivityKind, textDelta?: string) => void
-  }>()
+  } = $props()
 
   // svelte-ignore state_referenced_locally -- route usage provides context;
   // this fallback only supports isolated component renders/tests.

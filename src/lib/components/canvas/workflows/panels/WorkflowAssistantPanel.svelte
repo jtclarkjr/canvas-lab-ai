@@ -45,7 +45,7 @@
     fullscreen = false,
     onPatchWorkflow,
     onPatchSettings
-  } = $props<{
+  }: {
     canvasId: string
     workflow: Workflow
     scenes: Scene[]
@@ -54,7 +54,7 @@
     fullscreen?: boolean
     onPatchWorkflow: (patch: UpdateWorkflowInput) => Promise<Workflow | null>
     onPatchSettings: (settings: WorkflowSettings) => Promise<Workflow | null>
-  }>()
+  } = $props()
 
   let prompt = $state('')
   let textareaEl = $state<HTMLTextAreaElement | null>(null)

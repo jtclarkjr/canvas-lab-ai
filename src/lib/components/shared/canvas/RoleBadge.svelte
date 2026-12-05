@@ -3,7 +3,7 @@
   import type { CanvasRole } from '#lib/canvas/roles.js'
   import { Badge } from '#lib/components/ui/index.js'
 
-  let { role } = $props<{ role: CanvasRole }>()
+  let { role }: { role: CanvasRole } = $props()
   const safeRole = $derived(role as CanvasRole)
 
   const styles: Record<CanvasRole, string> = {

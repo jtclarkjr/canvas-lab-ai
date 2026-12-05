@@ -3,7 +3,7 @@
   import CanvasDeleteDialog from '../CanvasDeleteDialog.svelte'
   import { ownerCanvas } from './fixtures'
 
-  let { deleting = false } = $props<{ deleting?: boolean }>()
+  let { deleting = false }: { deleting?: boolean } = $props()
   let open = $state(true)
   let confirmed = $state(false)
 </script>

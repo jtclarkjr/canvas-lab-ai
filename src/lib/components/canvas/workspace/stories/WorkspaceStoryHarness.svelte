@@ -57,7 +57,7 @@
     | 'mobile-text-toolbar'
     | 'mobile-tool-dock'
 
-  let { target } = $props<{ target: Target }>()
+  let { target }: { target: Target } = $props()
 
   const canvasId = 'canvas-story'
   const userId = 'user-story'

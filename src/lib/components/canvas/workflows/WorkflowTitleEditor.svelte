@@ -10,14 +10,14 @@
     inputClassName = '',
     buttonClassName = '',
     onSave
-  } = $props<{
+  }: {
     title: string
     canModify: boolean
     className?: string
     inputClassName?: string
     buttonClassName?: string
     onSave: (title: string) => void | Promise<void>
-  }>()
+  } = $props()
 
   let editing = $state(false)
   let draft = $state('')

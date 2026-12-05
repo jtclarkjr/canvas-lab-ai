@@ -21,12 +21,11 @@
     scenes,
     camera,
     mode,
-    canEdit,
     canModifyScene,
     activity,
     handlers,
     deviceProfile
-  } = $props<{
+  }: {
     scenes: Scene[]
     camera: Camera
     mode: WorkspaceMode
@@ -34,7 +33,7 @@
     activity: Record<string, SceneActivity>
     handlers: CardHandlers
     deviceProfile: WorkspaceDeviceProfile
-  }>()
+  } = $props()
 </script>
 
 <div class="pointer-events-none absolute inset-0 z-10">

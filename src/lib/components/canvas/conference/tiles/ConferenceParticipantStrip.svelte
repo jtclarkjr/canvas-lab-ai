@@ -4,7 +4,7 @@
   import { attachTrack } from '#lib/components/canvas/conference/media-actions.js'
   import { Avatar } from '#lib/components/shared/identity/index.js'
 
-  let { placement } = $props<{ placement: 'above' | 'below' }>()
+  let { placement }: { placement: 'above' | 'below' } = $props()
 
   const store = useCanvasConferenceStore()
 

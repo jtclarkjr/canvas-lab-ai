@@ -33,7 +33,7 @@
     handlers,
     interactive,
     deviceProfile
-  } = $props<{
+  }: {
     scene: Scene
     camera: Camera
     canModify: boolean
@@ -41,7 +41,7 @@
     handlers: CardHandlers
     interactive: boolean
     deviceProfile: WorkspaceDeviceProfile
-  }>()
+  } = $props()
 
   const sceneType = $derived(getSceneType(scene.type))
   const TypeIcon = $derived(scene.type === 'notes' ? NotebookPen : FileText)

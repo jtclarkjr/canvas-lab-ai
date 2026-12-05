@@ -28,7 +28,7 @@
     empty,
     before,
     after
-  } = $props<{
+  }: {
     items: Item[]
     keyForItem: (item: Item, index: number) => string | number
     estimateSize?: number
@@ -48,7 +48,7 @@
     empty?: Snippet
     before?: Snippet
     after?: Snippet
-  }>()
+  } = $props()
 
   let scrollEl = $state<HTMLDivElement | null>(null)
   let pinnedToEnd = $state(true)

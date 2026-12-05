@@ -30,7 +30,7 @@
     | 'mobile-dialog'
     | 'mobile-entry'
 
-  let { target } = $props<{ target: Target }>()
+  let { target }: { target: Target } = $props()
 
   let mode = $state<WorkspaceMode>('scenes')
   let result = $state('')

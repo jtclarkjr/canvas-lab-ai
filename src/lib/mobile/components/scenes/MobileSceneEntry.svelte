@@ -12,10 +12,13 @@
     prompt: string
   }
 
-  let { readOnly = false, onStart } = $props<{
+  let {
+    readOnly = false,
+    onStart
+  }: {
     readOnly?: boolean
     onStart: (start: MobileSceneEntryStart) => void
-  }>()
+  } = $props()
 
   let selectedType = $state<SceneTypeId>('document')
   let categoryId = $state(documentCategories[0]?.id ?? 'doc-md')

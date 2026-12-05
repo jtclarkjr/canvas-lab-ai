@@ -21,7 +21,7 @@
     onHighlighterToggle,
     onHighlighterOpacityChange,
     isVisible
-  } = $props<{
+  }: {
     width: number
     color: string
     style: DrawStyle
@@ -33,7 +33,7 @@
     onHighlighterToggle: () => void
     onHighlighterOpacityChange: (opacity: number) => void
     isVisible: boolean
-  }>()
+  } = $props()
 
   let mobileOptionsOpen = $state(false)
   let mobileToolbarEl = $state<HTMLDivElement | null>(null)

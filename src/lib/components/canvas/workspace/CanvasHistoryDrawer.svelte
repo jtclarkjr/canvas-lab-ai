@@ -25,11 +25,11 @@
     canvasId,
     id = 'canvas-history-drawer',
     open = $bindable(false)
-  } = $props<{
+  }: {
     canvasId: string
     id?: string
     open?: boolean
-  }>()
+  } = $props()
 
   let entries = $state<CanvasHistoryEntry[]>([])
   let nextBefore = $state<string | null>(null)

@@ -5,10 +5,13 @@
   import MobileCanvasAssistantPanel from '#lib/mobile/components/chat/MobileCanvasAssistantPanel.svelte'
   import MobileCanvasChatRoomPanel from '#lib/mobile/components/chat/MobileCanvasChatRoomPanel.svelte'
 
-  let { canvasId, userId } = $props<{
+  let {
+    canvasId,
+    userId
+  }: {
     canvasId: string
     userId: string
-  }>()
+  } = $props()
 
   const store = useCanvasChatStore()
   const chatTabs = [

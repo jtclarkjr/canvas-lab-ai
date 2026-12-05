@@ -24,7 +24,7 @@
     | 'preset-picker'
     | 'scene-panel'
 
-  let { target } = $props<{ target: Target }>()
+  let { target }: { target: Target } = $props()
 
   let modelId = $state(defaultModelId)
   let categoryId = $state('doc-md')

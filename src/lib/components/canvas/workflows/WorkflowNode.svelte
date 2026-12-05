@@ -20,12 +20,12 @@
     data,
     selected = false,
     deletable = true
-  } = $props<{
+  }: {
     id: string
     data: WorkflowNodeData
     selected?: boolean
     deletable?: boolean
-  }>()
+  } = $props()
 
   const { deleteElements } = useSvelteFlow<WorkflowFlowNode, WorkflowFlowEdge>()
 

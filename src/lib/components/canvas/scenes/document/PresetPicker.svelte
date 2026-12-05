@@ -9,12 +9,12 @@
     onCategoryChange,
     onPresetPick,
     disabled = false
-  } = $props<{
+  }: {
     categoryId: string
     onCategoryChange: (categoryId: string) => void
     onPresetPick: (prompt: string) => void
     disabled?: boolean
-  }>()
+  } = $props()
 
   const category = $derived(getDocumentCategory(categoryId))
 </script>

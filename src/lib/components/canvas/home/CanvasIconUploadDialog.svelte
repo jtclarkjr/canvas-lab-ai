@@ -9,11 +9,11 @@
     open = $bindable(false),
     canvas,
     onChanged
-  } = $props<{
+  }: {
     open?: boolean
     canvas: Canvas | null
     onChanged: (canvas: Canvas) => void | Promise<void>
-  }>()
+  } = $props()
 
   let selectedFile = $state<File | null>(null)
   let selectedPreviewUrl = $state<string | null>(null)

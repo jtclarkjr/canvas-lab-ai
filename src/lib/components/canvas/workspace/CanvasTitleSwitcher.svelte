@@ -17,7 +17,7 @@
     showNavigation = true,
     onToolChange,
     onTitleSave
-  } = $props<{
+  }: {
     canvases: Canvas[]
     activeCanvasId: string
     currentTitle: string
@@ -28,7 +28,7 @@
     showNavigation?: boolean
     onToolChange: (tool: Tool) => void
     onTitleSave: (title: string) => void | Promise<void>
-  }>()
+  } = $props()
 
   let titleInputEl = $state<HTMLInputElement | null>(null)
   let titleEditorEl = $state<HTMLDivElement | null>(null)

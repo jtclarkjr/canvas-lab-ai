@@ -27,13 +27,13 @@
     remoteStreamingText = '',
     isRemoteGenerating = false,
     remoteGeneratorName = ''
-  } = $props<{
+  }: {
     messages: DisplayMessage[]
     currentUserId: string
     remoteStreamingText?: string
     isRemoteGenerating?: boolean
     remoteGeneratorName?: string
-  }>()
+  } = $props()
 
   // Attribution lines: collaborators see who wrote each prompt and which
   // model (and requester) produced each response.

@@ -12,11 +12,15 @@
   import CanvasAssistantWorkspace from '#lib/components/canvas/chat/CanvasAssistantWorkspace.svelte'
   import CanvasChatRoomPanel from '#lib/components/canvas/chat/CanvasChatRoomPanel.svelte'
 
-  let { canvasId, userId, getLauncherRect } = $props<{
+  let {
+    canvasId,
+    userId,
+    getLauncherRect
+  }: {
     canvasId: string
     userId: string
     getLauncherRect: () => DOMRect | null
-  }>()
+  } = $props()
 
   const store = useCanvasChatStore()
 
