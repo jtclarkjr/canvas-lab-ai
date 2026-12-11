@@ -5,6 +5,7 @@ declare global {
   namespace App {
     interface Locals {
       user: RequestUser | null
+      authUnavailable: boolean
     }
     interface PageData {
       authConfig: AuthConfig

@@ -1,4 +1,9 @@
-import { createClient, type User as SupabaseUser } from '@supabase/supabase-js'
+import {
+  createClient,
+  isAuthRetryableFetchError,
+  type AuthError,
+  type User as SupabaseUser
+} from '@supabase/supabase-js'
 import { SUPABASE_URL, SUPABASE_SECRET_KEY } from '$app/env/private'
 import { getUserAvatarUrl, getUserDisplayName } from '#lib/auth/user-profile.js'
 import { getSupabaseAuthCookieName } from '#lib/auth/supabase-cookie.js'
@@ -24,9 +29,13 @@ export function requestUserFromSupabaseUser(user: SupabaseUser): RequestUser {
   }
 }
 
+function authUnavailable(error: AuthError | null) {
+  return isAuthRetryableFetchError(error) || error?.status === 429
+}
+
 export async function getRequestSession(
   request: Request
-): Promise<RequestSession | null> {
+): Promise<RequestSession | 'unavailable' | null> {
   const supabaseUrl = SUPABASE_URL
   const supabaseSecretKey = SUPABASE_SECRET_KEY
 
@@ -60,15 +69,22 @@ export async function getRequestSession(
     }
   }
 
-  // Access token is invalid/expired — try refreshing with the refresh token from the cookie
+  // Refresh only rejected credentials. Retrying outages can stall every page load.
+  if (authUnavailable(error)) return 'unavailable'
+
+  const tokenRejected =
+    error?.status === 401 ||
+    error?.status === 403 ||
+    (error?.status === 400 && error.code === 'bad_jwt')
   const refreshToken = cookieTokens?.refreshToken
-  if (!refreshToken) {
+  if (!tokenRejected || !refreshToken) {
     return null
   }
 
   const { data: refreshData, error: refreshError } =
     await supabase.auth.refreshSession({ refresh_token: refreshToken })
 
+  if (authUnavailable(refreshError)) return 'unavailable'
   if (refreshError || !refreshData.session || !refreshData.user) {
     return null
   }
