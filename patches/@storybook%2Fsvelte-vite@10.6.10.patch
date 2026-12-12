@@ -1,0 +1,14 @@
+diff --git a/dist/preset.js b/dist/preset.js
+index 03770987dfee80cd2ec50e1d325f7b040b5143f9..8003a5a4f0069a540f014b00c66cd21631a721e2 100644
+--- a/dist/preset.js
++++ b/dist/preset.js
+@@ -169,7 +169,8 @@ function generateDocgen(targetFileName, cache) {
+         let isTsFile = /<script\s+[^>]*?lang=('|")(ts|typescript)('|")/.test(content), tsx = svelte2tsx.svelte2tsx(content, {
+           version: VERSION,
+           isTsFile,
+-          mode: "dts"
++          mode: "dts",
++          typescript: ts
+         }), sourceFile2 = ts.createSourceFile(
+           fileName,
+           tsx.code,

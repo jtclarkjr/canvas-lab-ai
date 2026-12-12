@@ -10,6 +10,8 @@ WORKDIR /app
 
 FROM bun-base AS build-dependencies
 COPY package.json bun.lock ./
+COPY vendor/ts71/ ./vendor/ts71/
+COPY patches/ ./patches/
 RUN bun install --frozen-lockfile
 
 FROM build-dependencies AS build
