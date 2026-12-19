@@ -4,6 +4,9 @@ import tailwindcss from '@tailwindcss/vite'
 import { sveltekit } from '@sveltejs/kit/vite'
 import { defineConfig } from 'vite-plus'
 
+// Allow Vite+'s type-aware linter to load the Svelte content mapper in tsconfig.json.
+process.env.TSRS_LINT_RUN_EXTERNAL_CODE ??= '1'
+
 export default defineConfig({
   define: {
     'import.meta.env.VITE_SENTRY_DSN': JSON.stringify(
