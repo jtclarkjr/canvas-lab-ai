@@ -72,11 +72,12 @@ vp build        # Production build
 vp preview      # Preview production build
 ```
 
-For Svelte diagnostics and formatting:
+Run `vp run check` alongside `vp check` for diagnostics inside `.svelte` files.
+The Svelte checker uses TypeScript 7.1 RC with the content mapper in `tsconfig.json`.
 
 ```sh
-vp run check
-vp fmt . --write
+vp run check     # Sync SvelteKit types and check components
+vp fmt . --write # Format files
 ```
 
 ## Technical Docs
