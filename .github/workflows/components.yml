@@ -134,6 +134,44 @@ jobs:
           overwrite: true
           retention-days: 7
 
+  canvas-performance:
+    name: Canvas performance
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    outputs:
+      fcp_ms: ${{ steps.measure.outputs.fcp_ms }}
+      lcp_ms: ${{ steps.measure.outputs.lcp_ms }}
+      canvas_ready_ms: ${{ steps.measure.outputs.canvas_ready_ms }}
+      failure_stage: ${{ steps.measure.outputs.failure_stage }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: voidzero-dev/setup-vp@v1.21.2
+        with:
+          node-version: '24'
+          cache: true
+      - uses: supabase/setup-cli@v3.2.0
+        with:
+          version: '3.6.0'
+      - run: vp install --frozen-lockfile
+      - run: vp exec playwright install --with-deps chromium
+      - name: Measure authenticated canvas load
+        id: measure
+        run: node tests/ci/canvas-performance/run.mjs
+      - name: Upload canvas timings
+        if: ${{ !cancelled() && steps.measure.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: canvas-performance
+          path: ${{ runner.temp }}/canvas-performance.json
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 7
+
   pr-results:
     name: Publish PR results
     if: ${{ always() && github.event_name == 'pull_request' }}
@@ -143,6 +181,7 @@ jobs:
       - storybook-tests
       - playwright
       - playwright-report
+      - canvas-performance
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -152,6 +191,11 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/github-script@v9
+        env:
+          CANVAS_FCP_MS: ${{ needs.canvas-performance.outputs.fcp_ms }}
+          CANVAS_LCP_MS: ${{ needs.canvas-performance.outputs.lcp_ms }}
+          CANVAS_READY_MS:
+            ${{ needs.canvas-performance.outputs.canvas_ready_ms }}
         with:
           script: |
             const marker = '<!-- component-safeguards-results -->'
@@ -190,7 +234,8 @@ jobs:
               'Playwright (2/4)',
               'Playwright (3/4)',
               'Playwright (4/4)',
-              'Merge Playwright report'
+              'Merge Playwright report',
+              'Canvas performance'
             ]
             const selectedJobs = expectedJobs.map((name) => ({
               name,
@@ -250,6 +295,15 @@ jobs:
               ? `${availableArtifacts.join(', ')} ([download](${runUrl}#artifacts))`
               : `None ([workflow run](${runUrl}))`
 
+            const formatMilliseconds = (value) => {
+              if (!value || !/^\d+(?:\.\d+)?$/.test(value)) return '—'
+              const milliseconds = Number(value)
+              return Number.isFinite(milliseconds) ? `${Math.round(milliseconds)} ms` : '—'
+            }
+            const fcp = formatMilliseconds(process.env.CANVAS_FCP_MS)
+            const lcp = formatMilliseconds(process.env.CANVAS_LCP_MS)
+            const ready = formatMilliseconds(process.env.CANVAS_READY_MS)
+
             const body = [
               marker,
               '## Component safeguard results',
@@ -261,6 +315,12 @@ jobs:
               '| Check | Result | Duration |',
               '| --- | --- | ---: |',
               ...rows,
+              '',
+              '### Canvas performance',
+              '',
+              '| FCP | LCP | Canvas ready |',
+              '| ---: | ---: | ---: |',
+              `| ${fcp} | ${lcp} | ${ready} |`,
               '',
               `**Artifacts:** ${artifactSummary}`,
               '',

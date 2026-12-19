@@ -34,6 +34,12 @@ export default defineConfig({
     {
       command:
         'vp build && vp preview --host 127.0.0.1 --port 5174 --strictPort',
+      env: {
+        VITE_SUPABASE_URL: 'https://playwright.supabase.invalid',
+        VITE_SUPABASE_PUBLISHABLE_KEY: 'test-only',
+        SUPABASE_URL: '',
+        SUPABASE_SECRET_KEY: ''
+      },
       url: 'http://127.0.0.1:5174',
       reuseExistingServer: false,
       timeout: 120_000

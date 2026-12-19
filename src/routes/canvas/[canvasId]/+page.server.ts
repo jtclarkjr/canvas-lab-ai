@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types'
-import { redirect } from '@sveltejs/kit'
+import { error as httpError, redirect } from '@sveltejs/kit'
 import { sceneDocumentsDependency } from '#lib/canvas/dependencies.js'
 import { AppError } from '#lib/server/api-error.js'
 import { createAnonymousRequestSession } from '#lib/server/anonymous-session.js'
@@ -33,6 +33,11 @@ export const load: PageServerLoad = async ({
   cookies,
   url
 }) => {
+  // Never replace an existing account with a guest while Auth is unreachable.
+  if (locals.authUnavailable) {
+    httpError(503, 'Could not verify your session. Please try again.')
+  }
+
   depends(sceneDocumentsDependency(params.canvasId))
   const workflowEnabled = workflowsEnabled()
 

@@ -33,6 +33,7 @@ export default defineConfig({
     options: { typeAware: true, typeCheck: true }
   },
   test: {
+    pool: 'threads',
     includeSource: ['src/**/*.{ts,svelte}']
   },
   plugins: [
