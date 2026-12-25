@@ -6,5 +6,12 @@
     "strict": true,
     "types": ["$app/types", "vite-plus/test/importMeta"]
   },
+  "contentMappers": [
+    {
+      "package": "@sveltejs/ts-content-mapper",
+      "extensions": [".svelte"],
+      "include": ["src/**/*"]
+    }
+  ],
   "include": ["src", ".storybook", "*config.ts", "tests"]
 }
