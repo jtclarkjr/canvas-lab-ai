@@ -2,6 +2,7 @@ import adapter from '@sveltejs/adapter-vercel'
 import { sentrySvelteKit } from '@sentry/sveltekit/vite'
 import tailwindcss from '@tailwindcss/vite'
 import { sveltekit } from '@sveltejs/kit/vite'
+import { svelteDevtools } from '@sveltejs/vite-devtools-svelte'
 import { defineConfig } from 'vite-plus'
 
 export default defineConfig({
@@ -43,6 +44,7 @@ export default defineConfig({
       telemetry: false
     }),
     tailwindcss(),
+    !process.env.VITEST && svelteDevtools(),
     sveltekit({
       compilerOptions: {
         // Force runes mode for the project, except for libraries. Can be removed in svelte 6.
