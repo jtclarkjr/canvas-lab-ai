@@ -51,7 +51,7 @@ jobs:
 
   storybook-tests:
     name: Stories and accessibility
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -61,13 +61,14 @@ jobs:
           cache: true
       - run: vp install
       - run: vp exec svelte-kit sync
-      - run: vp exec playwright install chromium
+      - run: vp exec playwright install --with-deps chromium
       - run: vp run test:stories
 
   playwright:
     name: Playwright (${{ matrix.shard }}/${{ matrix.total }})
     needs: storybook-build
-    runs-on: macos-15
+    # Keep the macOS screenshot baselines without relying on the arm64 queue.
+    runs-on: macos-15-intel
     timeout-minutes: 25
     strategy:
       fail-fast: false
