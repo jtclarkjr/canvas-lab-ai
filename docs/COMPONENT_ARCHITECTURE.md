@@ -46,6 +46,9 @@ be merged into conditional mega-components.
 
 ## Story and test contract
 
+See [Verify canvas collaboration](REALTIME_VERIFICATION.md) for the commands
+that exercise component interactions, app behavior and signed-in collaboration.
+
 Every production component under `src/lib/components` and
 `src/lib/mobile/components` receives an individual story. The architecture
 checker derives the exact required story path from the component path, so a new

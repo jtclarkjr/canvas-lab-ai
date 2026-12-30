@@ -1,4 +1,5 @@
 import { chromium } from 'playwright'
+import { contextOptions, signIn, waitOptions } from '../canvas-shared/login.mjs'
 
 /** @typedef {import('playwright').Browser} Browser */
 /** @typedef {import('playwright').BrowserContext} BrowserContext */
@@ -8,78 +9,10 @@ import { chromium } from 'playwright'
 /** @typedef {Record<keyof TimingSample | 'lcpObservedAt', number | null>} PerformanceProbe */
 /** @typedef {Window & { __canvasPerformanceProbe?: PerformanceProbe }} ProbeWindow */
 
-/** @type {import('playwright').BrowserContextOptions} */
-const contextOptions = {
-  viewport: { width: 1440, height: 900 },
-  deviceScaleFactor: 1,
-  colorScheme: 'light',
-  locale: 'en-US',
-  timezoneId: 'UTC'
-}
-
-const waitOptions = { timeout: 25_000 }
 const workspaceSelector = '[role="region"][aria-label="Drawing workspace"]'
 const surfaceSelector = 'svg[aria-label="Drawing canvas"]'
 const zoomSelector = 'button[aria-label="Zoom in"]'
 const resetSelector = 'button[aria-label^="Reset zoom (currently "]'
-
-/**
- * @param {Browser} browser
- * @param {URL} canvasUrl
- * @param {Credentials} credentials
- */
-async function signIn(browser, canvasUrl, { email, password }) {
-  let context
-  try {
-    context = await browser.newContext(contextOptions)
-    const page = await context.newPage()
-    let pageError = false
-    page.on('pageerror', () => {
-      pageError = true
-    })
-
-    const response = await page.goto(canvasUrl.href, {
-      waitUntil: 'domcontentloaded',
-      ...waitOptions
-    })
-    const loginUrl = new URL(page.url())
-    if (
-      response?.status() !== 200 ||
-      loginUrl.origin !== canvasUrl.origin ||
-      loginUrl.pathname !== '/login' ||
-      loginUrl.searchParams.get('redirect') !== canvasUrl.pathname
-    ) {
-      throw new Error('sign_in')
-    }
-
-    const form = page
-      .locator('form')
-      .filter({ has: page.getByLabel('Password') })
-    await form.getByLabel('Email', { exact: true }).fill(email, waitOptions)
-    await form
-      .getByLabel('Password', { exact: true })
-      .fill(password, waitOptions)
-    await form
-      .getByRole('button', { name: 'Sign In', exact: true })
-      .click(waitOptions)
-    await page.waitForURL(canvasUrl.href, {
-      waitUntil: 'domcontentloaded',
-      ...waitOptions
-    })
-    await page
-      .getByRole('region', { name: 'Drawing workspace' })
-      .waitFor(waitOptions)
-    if (pageError) {
-      throw new Error('sign_in')
-    }
-
-    return await context.storageState()
-  } catch {
-    throw new Error('sign_in')
-  } finally {
-    await context?.close().catch(() => {})
-  }
-}
 
 /**
  * @param {Browser} browser

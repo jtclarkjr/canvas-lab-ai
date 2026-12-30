@@ -201,6 +201,9 @@ Important details:
 
 ## Realtime And Unread Flow
 
+See [Realtime pass conditions](REALTIME_VERIFICATION.md#realtime-pass-conditions)
+for the two-account member chat and reconnect checks.
+
 The store subscribes from mount, not from first open, so unread badges work
 before a user opens the window.
 
