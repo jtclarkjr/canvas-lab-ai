@@ -64,6 +64,9 @@ Goal: Building a agentic enabled platform for live collaboration.
 
 ## Development
 
+Run `vp run verify` for the standard checks. See [Verify canvas collaboration](docs/REALTIME_VERIFICATION.md)
+for the signed-in drawing and chat checks, performance measurements and production smoke test.
+
 ```bash
 vp dev          # Start dev server
 vp check        # Type check, lint, and format check

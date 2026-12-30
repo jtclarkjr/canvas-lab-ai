@@ -122,6 +122,9 @@ flowchart TD
 
 ## Realtime Collaboration Flow
 
+See [Realtime pass conditions](REALTIME_VERIFICATION.md#realtime-pass-conditions)
+for the signed-in drawing, editing and persistence checks.
+
 Realtime updates are split by concern. Element changes update the drawing scene.
 Presence updates live cursors and participant display. Access updates decide
 whether the user can remain in the workspace.
