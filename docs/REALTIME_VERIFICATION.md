@@ -57,7 +57,10 @@ only the schema and permissions these flows need. It makes no AI or media calls.
    The owner adds a text element and a chat message during the gap. After
    rejoining, the editor must see a **new** text element and message from the
    owner before any reload.
-5. **Verify persistence.** Reload both windows and reopen chat. Check that all
+5. **Check live state.** Before reloading either window, check that earlier
+   drawings and messages are still visible alongside the new ones. Only the
+   two changes made while Firefox was disconnected can be missing in Firefox.
+6. **Verify persistence.** Reload both windows and reopen chat. Check that all
    committed changes, including both gap items, appear once. Compare the saved
    IDs and final values with `canvas_elements` and `canvas_chat_messages` in
    the disposable database.
@@ -150,7 +153,7 @@ With Node 24 and Supabase CLI 3.6.0 the three authenticated loads had
 medians of 60 ms FCP, 60 ms LCP and 191 ms canvas ready. Compare future
 measurements on equivalent hardware.
 
-Production and hosted CI remain unverified.
+This local run did not cover production or hosted CI.
 
 ### Recording another run
 

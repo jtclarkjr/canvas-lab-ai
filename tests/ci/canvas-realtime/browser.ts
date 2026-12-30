@@ -194,10 +194,9 @@ export async function collaborate(
 
   // Rejoining a Supabase channel doesn't guarantee replay of missed writes.
   const gapIds = new Set<string>()
+  const requiredLive = (peer: Peer, id: string) => peer !== b || !gapIds.has(id)
   const liveChanges = (peer: Peer) =>
-    peer.realtime.changes.filter(
-      (change) => peer !== b || !gapIds.has(change.id)
-    )
+    peer.realtime.changes.filter((change) => requiredLive(peer, change.id))
 
   const messages: ChatMessage[] = []
   const elements = new Map<string, Drawing>()
@@ -292,15 +291,24 @@ export async function collaborate(
     await addText(a, 'Rejoined label', 665)
     await post(a, 'Rejoined message')
   })
-  gap.drawing = await label(b.page, 'Gap label').isVisible()
-  gap.chat = await b.page.getByText('Gap message', { exact: true }).isVisible()
+  const saved = [...elements.values(), ...messages]
+  await step('live_state', async () => {
+    for (const peer of both) {
+      for (const item of saved) {
+        if (requiredLive(peer, item.id)) await visible(peer.page, item)
+      }
+    }
+    gap.drawing = await label(b.page, 'Gap label').isVisible()
+    gap.chat = await b.page
+      .getByText('Gap message', { exact: true })
+      .isVisible()
+  })
 
   await step('reload', async () => {
     for (const peer of both) {
       await peer.page.reload({ waitUntil: 'domcontentloaded' })
       await openChat(peer.page)
-      for (const item of [...elements.values(), ...messages])
-        await visible(peer.page, item)
+      for (const item of saved) await visible(peer.page, item)
       assert.deepEqual(liveChanges(peer), peer.expected)
       for (const id of gapIds) {
         assert.ok(
